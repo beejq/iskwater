@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://chhagbmn027v3"]
+
+[ext_resource type="AudioStream" uid="uid://brhvrd0t8xo2k" path="res://music/Game Over (8-Bit Music).mp3" id="1_bjijq"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_bjijq")
+autoplay = true

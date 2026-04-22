@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://brhvrd0t8xo2k"
+path="res://.godot/imported/Game Over (8-Bit Music).mp3-6f10138d96df98b40825a7da3b7cb66c.mp3str"
+
+[deps]
+
+source_file="res://music/Game Over (8-Bit Music).mp3"
+dest_files=["res://.godot/imported/Game Over (8-Bit Music).mp3-6f10138d96df98b40825a7da3b7cb66c.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

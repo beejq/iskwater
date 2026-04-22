@@ -1,0 +1,59 @@
+[gd_scene load_steps=10 format=3 uid="uid://yxlsiovf6abh"]
+
+[ext_resource type="Script" uid="uid://b5knbk51w2xl" path="res://script/food_zone.gd" id="1_6ouy7"]
+[ext_resource type="Texture2D" uid="uid://0fpybn75g8b" path="res://sprite-replacement/tile-sets-v2.png" id="1_qd8xv"]
+[ext_resource type="Texture2D" uid="uid://3x461e6qqnd0" path="res://art/Speach Bubble.png" id="2_mbnpj"]
+[ext_resource type="Resource" uid="uid://du4shr7ulldko" path="res://inventory/items/pagpag.tres" id="2_mv12g"]
+[ext_resource type="Texture2D" uid="uid://7id46jjnwoo8" path="res://art/Exclamation Bubble.png" id="3_ms1f5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mbnpj"]
+size = Vector2(36, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qd8xv"]
+size = Vector2(92.5, 32)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mbnpj"]
+height = 106.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6ouy7"]
+
+[node name="foodZone" type="StaticBody2D"]
+script = ExtResource("1_6ouy7")
+pagpag = ExtResource("2_mv12g")
+bubble_ready = ExtResource("3_ms1f5")
+bubble_cooldown = ExtResource("2_mbnpj")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(50, 22)
+shape = SubResource("RectangleShape2D_mbnpj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_qd8xv")
+region_enabled = true
+region_rect = Rect2(92.582, 297.601, 116.445, 61.9882)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-6.75, 7)
+shape = SubResource("RectangleShape2D_qd8xv")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-1, -15)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_mbnpj")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(49, 15)
+rotation = 1.5708
+shape = SubResource("CircleShape2D_6ouy7")
+
+[node name="BubbleSprite" type="Sprite2D" parent="."]
+position = Vector2(49, -4.76837e-07)
+scale = Vector2(0.6875, 0.6875)
+texture = ExtResource("2_mbnpj")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

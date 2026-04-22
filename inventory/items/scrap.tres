@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="InvItem" load_steps=3 format=3 uid="uid://was1af4bv3q1"]
+
+[ext_resource type="Script" uid="uid://bj8qr3cu3lj7p" path="res://inventory/inventory_item.gd" id="1_u67hw"]
+[ext_resource type="Texture2D" uid="uid://dmkfm4c4d01rb" path="res://sprite-replacement/1 bottle.png" id="2_u67hw"]
+
+[resource]
+script = ExtResource("1_u67hw")
+name = "scrap"
+texture = ExtResource("2_u67hw")
+cost = 5
+metadata/_custom_type_script = "uid://bj8qr3cu3lj7p"

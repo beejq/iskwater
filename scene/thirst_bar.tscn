@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dnu8cx2uukvgf"]
+
+[ext_resource type="Script" uid="uid://c8e1jwvfh8yb6" path="res://script/thirst_bar.gd" id="1_dposq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbh43"]
+bg_color = Color(0.533333, 0.533333, 0.533333, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dposq"]
+bg_color = Color(0, 0.749225, 0.844997, 1)
+
+[node name="thirst_bar" type="ProgressBar"]
+offset_right = 164.0
+offset_bottom = 27.0
+theme_override_styles/background = SubResource("StyleBoxFlat_tbh43")
+theme_override_styles/fill = SubResource("StyleBoxFlat_dposq")
+value = 50.0
+show_percentage = false
+script = ExtResource("1_dposq")

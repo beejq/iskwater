@@ -1,0 +1,53 @@
+[gd_scene load_steps=2 format=3 uid="uid://b8srdhtsy23tx"]
+
+[ext_resource type="Script" uid="uid://dxe6cbcjyspks" path="res://script/game_over.gd" id="1_8uq5u"]
+
+[node name="gameOver" type="CanvasLayer"]
+script = ExtResource("1_8uq5u")
+metadata/_edit_horizontal_guides_ = [32.0]
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 159.0
+offset_top = 32.0
+offset_right = -901.0
+offset_bottom = -592.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(10, 10)
+text = "Game Over"
+uppercase = true
+metadata/_edit_use_anchors_ = true
+
+[node name="retry" type="Button" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 449.0
+offset_top = 258.0
+offset_right = -606.0
+offset_bottom = -359.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+text = "Retry"
+metadata/_edit_use_anchors_ = true
+
+[node name="quit" type="Button" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 487.0
+offset_top = 393.0
+offset_right = -593.0
+offset_bottom = -224.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+text = "Quit"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]

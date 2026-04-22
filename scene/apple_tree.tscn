@@ -1,0 +1,71 @@
+[gd_scene load_steps=9 format=3 uid="uid://dec6xfwcund5u"]
+
+[ext_resource type="Script" uid="uid://bcdkx2n5r0ja7" path="res://script/apple_tree.gd" id="1_k6e6y"]
+[ext_resource type="Resource" uid="uid://bcg87vh8tuyd6" path="res://inventory/items/apple.tres" id="2_jeeu4"]
+[ext_resource type="Texture2D" uid="uid://b22upkrxukokv" path="res://sprite-replacement/tree-banana.png" id="3_yvmrx"]
+[ext_resource type="Texture2D" uid="uid://d3degx22jv5uh" path="res://sprite-replacement/tree.png" id="4_yvmrx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hvlb6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_yvmrx")
+}],
+"loop": true,
+"name": &"apples",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_yvmrx")
+}],
+"loop": true,
+"name": &"no apples",
+"speed": 0.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x3w4c"]
+radius = 18.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jeeu4"]
+radius = 14.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yvmrx"]
+size = Vector2(13, 7)
+
+[node name="apple_tree" type="Node2D"]
+script = ExtResource("1_k6e6y")
+item = ExtResource("2_jeeu4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+y_sort_enabled = true
+position = Vector2(-0.999999, -7)
+scale = Vector2(0.802083, 0.802083)
+sprite_frames = SubResource("SpriteFrames_hvlb6")
+animation = &"apples"
+
+[node name="pickable_area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pickable_area"]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_x3w4c")
+
+[node name="growth_timer" type="Timer" parent="."]
+wait_time = 60.0
+one_shot = true
+
+[node name="Marker2D" type="Marker2D" parent="."]
+
+[node name="collision" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision"]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_jeeu4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="collision"]
+position = Vector2(-0.5, 8.5)
+shape = SubResource("RectangleShape2D_yvmrx")
+
+[connection signal="body_entered" from="pickable_area" to="." method="_on_pickable_area_body_entered"]
+[connection signal="body_exited" from="pickable_area" to="." method="_on_pickable_area_body_exited"]
+[connection signal="timeout" from="growth_timer" to="." method="_on_growth_timer_timeout"]

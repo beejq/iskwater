@@ -1,0 +1,87 @@
+[gd_scene load_steps=11 format=3 uid="uid://cvequpi0akcd5"]
+
+[ext_resource type="Texture2D" uid="uid://3x461e6qqnd0" path="res://art/Speach Bubble.png" id="1_e5oe0"]
+[ext_resource type="Script" uid="uid://b5fetkm7ypr7p" path="res://script/sell_zone.gd" id="1_wc6d5"]
+[ext_resource type="Resource" uid="uid://was1af4bv3q1" path="res://inventory/items/scrap.tres" id="2_23wto"]
+[ext_resource type="Texture2D" uid="uid://c271adp4u2bmj" path="res://sprite-replacement/tile-sets.png" id="4_23wto"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wc6d5"]
+radius = 23.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_62yuv"]
+size = Vector2(20, 50)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_23wto"]
+height = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_62yuv"]
+radius = 22.0588
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_23wto"]
+size = Vector2(90.8823, 52.0588)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_23wto"]
+radius = 13.3167
+
+[node name="sellZone" type="StaticBody2D"]
+script = ExtResource("1_wc6d5")
+scrap = ExtResource("2_23wto")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1, 27)
+shape = SubResource("CircleShape2D_wc6d5")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(0, 29)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("4_23wto")
+region_enabled = true
+region_rect = Rect2(68.9183, 142.022, 176.425, 125.533)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(0, 29)
+scale = Vector2(0.68, 0.68)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(-54.4118, 42.647)
+rotation = 1.57079
+shape = SubResource("RectangleShape2D_62yuv")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(-54.4118, 29.4118)
+rotation = -1.57079
+shape = SubResource("CapsuleShape2D_23wto")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(54.4118, 38.2353)
+rotation = 3.08272
+shape = SubResource("CircleShape2D_62yuv")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(0, 29)
+scale = Vector2(0.68, 0.68)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(2.94118, -12.7941)
+scale = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_23wto")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(54.4118, 1.90735e-06)
+scale = Vector2(1, 1)
+shape = SubResource("CircleShape2D_23wto")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-50, -1.47059)
+scale = Vector2(1, 1)
+shape = SubResource("CircleShape2D_23wto")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(2, 19)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("1_e5oe0")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

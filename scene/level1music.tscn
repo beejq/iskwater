@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bx7pucov2gh8p"]
+
+[ext_resource type="AudioStream" uid="uid://ch7kq3xf8hknk" path="res://music/Melancholic Walk.mp3" id="1_56nmp"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_56nmp")
+autoplay = true

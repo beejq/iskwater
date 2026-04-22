@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="InvItem" load_steps=3 format=3 uid="uid://dwck2y8w0xpx4"]
+
+[ext_resource type="Script" uid="uid://bj8qr3cu3lj7p" path="res://inventory/inventory_item.gd" id="1_v43nc"]
+[ext_resource type="Texture2D" uid="uid://wf4ke5hk04dy" path="res://art/Gold Coin.png" id="2_lgu65"]
+
+[resource]
+script = ExtResource("1_v43nc")
+name = "coin"
+texture = ExtResource("2_lgu65")
+cost = 5
+metadata/_custom_type_script = "uid://bj8qr3cu3lj7p"

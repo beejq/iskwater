@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://0vxn1xh1570y"
+path="res://.godot/imported/Ready Pixel One.mp3-d296314bca9a38b9106db8a10d8c9c2a.mp3str"
+
+[deps]
+
+source_file="res://music/Ready Pixel One.mp3"
+dest_files=["res://.godot/imported/Ready Pixel One.mp3-d296314bca9a38b9106db8a10d8c9c2a.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

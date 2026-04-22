@@ -1,0 +1,156 @@
+[gd_scene load_steps=20 format=3 uid="uid://dtirfie8toxd1"]
+
+[ext_resource type="Script" uid="uid://sqwhandxcbfg" path="res://script/enemy_second.gd" id="1_xcfhp"]
+[ext_resource type="Texture2D" uid="uid://t6r7py7ltkrj" path="res://sprite-replacement/mosquits.png" id="3_uy5x4"]
+[ext_resource type="Texture2D" uid="uid://c271adp4u2bmj" path="res://sprite-replacement/tile-sets.png" id="4_7caji"]
+[ext_resource type="PackedScene" uid="uid://c06covs58djh" path="res://scene/coin_collectable.tscn" id="5_o4ona"]
+[ext_resource type="PackedScene" uid="uid://ca0g370etk5g" path="res://scene/health_bar.tscn" id="6_8e72x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3ahh"]
+atlas = ExtResource("3_uy5x4")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_en7k1"]
+atlas = ExtResource("3_uy5x4")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7caji"]
+atlas = ExtResource("3_uy5x4")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4ona"]
+atlas = ExtResource("3_uy5x4")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8e72x"]
+atlas = ExtResource("4_7caji")
+region = Rect2(352, 400, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stesx"]
+atlas = ExtResource("4_7caji")
+region = Rect2(368, 400, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jwmr8"]
+atlas = ExtResource("4_7caji")
+region = Rect2(352, 400, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wol7d"]
+atlas = ExtResource("4_7caji")
+region = Rect2(368, 400, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brvqs"]
+atlas = ExtResource("3_uy5x4")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6bka5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3ahh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_en7k1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7caji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4ona")
+}],
+"loop": false,
+"name": &"death",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8e72x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stesx")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jwmr8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wol7d")
+}],
+"loop": true,
+"name": &"move",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brvqs")
+}],
+"loop": false,
+"name": &"take_damage",
+"speed": 3.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h08p8"]
+radius = 6.08276
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f87vc"]
+radius = 7.07107
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8u16h"]
+radius = 79.0063
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b7koy"]
+radius = 1275.01
+
+[node name="enemy second" type="CharacterBody2D"]
+script = ExtResource("1_xcfhp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, -2)
+scale = Vector2(0.8125, 0.8125)
+sprite_frames = SubResource("SpriteFrames_6bka5")
+animation = &"death"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 0)
+shape = SubResource("CircleShape2D_h08p8")
+
+[node name="hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(1, 0)
+shape = SubResource("CircleShape2D_f87vc")
+
+[node name="detection_area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection_area"]
+shape = SubResource("CircleShape2D_8u16h")
+
+[node name="coin_collectable" parent="." instance=ExtResource("5_o4ona")]
+visible = false
+position = Vector2(1, 1)
+
+[node name="coin_collect_area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coin_collect_area"]
+shape = SubResource("CircleShape2D_b7koy")
+disabled = true
+
+[node name="HealthBar" parent="." instance=ExtResource("6_8e72x")]
+offset_left = -5.0
+offset_top = 3.0
+offset_right = 7.0
+offset_bottom = 6.0
+
+[node name="take_damage_cd" type="Timer" parent="."]
+wait_time = 0.6
+
+[connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_exited" from="hitbox" to="." method="_on_hitbox_body_exited"]
+[connection signal="body_entered" from="detection_area" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="detection_area" to="." method="_on_detection_area_body_exited"]
+[connection signal="body_entered" from="coin_collect_area" to="." method="_on_coin_collect_area_body_entered"]
+[connection signal="timeout" from="take_damage_cd" to="." method="_on_take_damage_cd_timeout"]

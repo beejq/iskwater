@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3 uid="uid://bpbk56qmwg1dp"]
+
+[ext_resource type="Script" uid="uid://dio6wctbmyo24" path="res://script/mini_map.gd" id="1_t5lda"]
+[ext_resource type="Script" uid="uid://dfvn2rway2u1y" path="res://scene/minimap.gd" id="2_tgou7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t5lda"]
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[node name="MiniMap" type="CanvasLayer"]
+script = ExtResource("1_t5lda")
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = 106.0
+offset_top = 86.0
+offset_right = 308.0
+offset_bottom = 238.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_t5lda")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+offset_left = 107.0
+offset_top = 87.0
+offset_right = 307.0
+offset_bottom = 237.0
+script = ExtResource("2_tgou7")
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(200, 150)
+render_target_update_mode = 4
+
+[node name="Camera2D" type="Camera2D" parent="SubViewportContainer/SubViewport"]
+zoom = Vector2(0.2, 0.2)

@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://6q37qfbtcd5k"]
+
+[ext_resource type="Script" uid="uid://weiwyqmy0nsj" path="res://script/coin_ui.gd" id="1_1nbt6"]
+[ext_resource type="Texture2D" uid="uid://wf4ke5hk04dy" path="res://art/Gold Coin.png" id="1_vrrsn"]
+[ext_resource type="FontFile" uid="uid://ckw80ivumr7uc" path="res://tutorial/minecraft_font.ttf" id="2_rndqa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rndqa"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hqdi0"]
+font = ExtResource("2_rndqa")
+font_color = Color(0, 0, 0, 1)
+
+[node name="Coin UI" type="Control"]
+z_index = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_1nbt6")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = -9.0
+offset_top = -2.0
+offset_right = 59.0
+offset_bottom = 26.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_rndqa")
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 2.0
+offset_right = 66.0
+offset_bottom = 25.0
+text = "9999"
+label_settings = SubResource("LabelSettings_hqdi0")
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel"]
+position = Vector2(9, 14)
+scale = Vector2(0.71875, 0.71875)
+texture = ExtResource("1_vrrsn")

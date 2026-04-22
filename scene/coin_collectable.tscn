@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://c06covs58djh"]
+
+[ext_resource type="Texture2D" uid="uid://wf4ke5hk04dy" path="res://art/Gold Coin.png" id="1_4kh77"]
+
+[node name="coin_collectable" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1, -1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_4kh77")

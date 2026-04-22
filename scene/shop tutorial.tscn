@@ -1,0 +1,57 @@
+[gd_scene load_steps=6 format=3 uid="uid://lgvuiexm62us"]
+
+[ext_resource type="FontFile" uid="uid://ckw80ivumr7uc" path="res://tutorial/minecraft_font.ttf" id="1_a4alm"]
+[ext_resource type="Texture2D" uid="uid://ylkhybv0orrr" path="res://tutorial/Keys/F-Key.png" id="2_772pi"]
+[ext_resource type="Texture2D" uid="uid://bkwklws7jwa33" path="res://sprite-replacement/sting.png" id="3_4tpmb"]
+[ext_resource type="Texture2D" uid="uid://wf4ke5hk04dy" path="res://art/Gold Coin.png" id="4_772pi"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ptf3a"]
+font = ExtResource("1_a4alm")
+font_color = Color(0, 0, 0, 1)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -555.0
+offset_bottom = -312.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+scale = Vector2(0.5, 0.5)
+text = "Press"
+label_settings = SubResource("LabelSettings_ptf3a")
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = -24.0
+offset_top = 28.0
+offset_right = 140.0
+offset_bottom = 94.0
+scale = Vector2(0.5, 0.5)
+text = "To Interact Item Shop, Gives 1  But Costs 20"
+label_settings = SubResource("LabelSettings_ptf3a")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(15, 18)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_772pi")
+region_enabled = true
+region_rect = Rect2(0, 0, 32.419, 32)
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(52, 44)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("3_4tpmb")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+position = Vector2(51, 56)
+scale = Vector2(0.40625, 0.40625)
+texture = ExtResource("4_772pi")

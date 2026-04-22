@@ -1,0 +1,86 @@
+[gd_scene load_steps=9 format=3 uid="uid://dts0a1ihtklo"]
+
+[ext_resource type="Script" uid="uid://btebxhy5ymm63" path="res://script/main_menu_real.gd" id="1_6yhak"]
+[ext_resource type="Theme" uid="uid://bdfmii6hvhss4" path="res://sprite-replacement/Default.tres" id="2_rxvbo"]
+[ext_resource type="Texture2D" uid="uid://cgvwoweed6tih" path="res://sprite-replacement/titlemenu.png" id="3_fel3u"]
+[ext_resource type="Texture2D" uid="uid://c0fn48bs7pyy" path="res://sprite-replacement/Clouds 1/1.png" id="4_qg8rx"]
+[ext_resource type="Texture2D" uid="uid://by440dqsdvloc" path="res://sprite-replacement/Clouds 1/2.png" id="5_r71r1"]
+[ext_resource type="Texture2D" uid="uid://up7t4vvlltgp" path="res://sprite-replacement/Clouds 1/3.png" id="6_sxjfv"]
+[ext_resource type="Texture2D" uid="uid://enuwpajw8c7y" path="res://sprite-replacement/Clouds 1/4.png" id="7_r71r1"]
+[ext_resource type="AudioStream" uid="uid://0vxn1xh1570y" path="res://music/Ready Pixel One.mp3" id="8_sxjfv"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6yhak")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = -176.0
+offset_top = -118.0
+offset_right = -91.0
+offset_bottom = -51.0
+scale = Vector2(4, 4)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="start_tutorial" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_rxvbo")
+text = "Start Tutorial"
+
+[node name="play" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_rxvbo")
+text = "Play"
+
+[node name="quit" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_rxvbo")
+text = "Quit"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(5, -130)
+zoom = Vector2(1.5, 1.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(17, -234)
+scale = Vector2(3.9375, 3.9375)
+texture = ExtResource("3_fel3u")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(5.00002, -129)
+scale = Vector2(2.48611, 2.48611)
+texture = ExtResource("4_qg8rx")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(3.00002, -123)
+scale = Vector2(2.48148, 2.48148)
+texture = ExtResource("5_r71r1")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(66, -204)
+scale = Vector2(2.81481, 2.81481)
+texture = ExtResource("6_sxjfv")
+
+[node name="Sprite2D5" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(17, -192)
+scale = Vector2(2.90432, 2.90432)
+texture = ExtResource("7_r71r1")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_sxjfv")
+autoplay = true
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/start_tutorial" to="." method="_on_start_tutorial_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/quit" to="." method="_on_quit_pressed"]

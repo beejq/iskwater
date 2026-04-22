@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://74s3w8slbygn"]
+
+[ext_resource type="FontFile" uid="uid://ckw80ivumr7uc" path="res://tutorial/minecraft_font.ttf" id="1_mlyl6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ptf3a"]
+font = ExtResource("1_mlyl6")
+font_color = Color(0, 0, 0, 1)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -555.0
+offset_bottom = -312.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+scale = Vector2(0.5, 0.5)
+text = "One Last Reminder:
+Mosquitos Will Randomly
+Spawn Near You!"
+label_settings = SubResource("LabelSettings_ptf3a")
+horizontal_alignment = 1

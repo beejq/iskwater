@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="InvItem" load_steps=3 format=3 uid="uid://du4shr7ulldko"]
+
+[ext_resource type="Script" uid="uid://bj8qr3cu3lj7p" path="res://inventory/inventory_item.gd" id="1_eq74o"]
+[ext_resource type="Texture2D" uid="uid://dfnaemnoml3eb" path="res://sprite-replacement/pagpag.png" id="2_i2u0i"]
+
+[resource]
+script = ExtResource("1_eq74o")
+name = "pagpag"
+texture = ExtResource("2_i2u0i")
+cost = 1
+metadata/_custom_type_script = "uid://bj8qr3cu3lj7p"

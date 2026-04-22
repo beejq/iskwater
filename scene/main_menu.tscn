@@ -1,0 +1,76 @@
+[gd_scene load_steps=4 format=3 uid="uid://bubs6t0gunp43"]
+
+[ext_resource type="Script" uid="uid://bkx4vpo2xmwmc" path="res://script/main_menu.gd" id="1_3er1b"]
+[ext_resource type="Theme" uid="uid://rq7rmmenq4pf" path="res://sprite-replacement/Titles.tres" id="2_2fwvj"]
+[ext_resource type="Theme" uid="uid://bdfmii6hvhss4" path="res://sprite-replacement/Default.tres" id="2_hxu56"]
+
+[node name="mainMenu" type="CanvasLayer"]
+script = ExtResource("1_3er1b")
+metadata/_edit_horizontal_guides_ = [32.0]
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = -1
+anchor_right = 1.0026
+anchor_bottom = 1.03241
+offset_left = 119.0
+offset_top = -80.0
+offset_right = -941.0
+offset_bottom = -704.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(10, 10)
+theme = ExtResource("2_2fwvj")
+uppercase = true
+metadata/_edit_use_anchors_ = true
+
+[node name="start_tutorial" type="Button" parent="."]
+anchors_preset = -1
+anchor_left = -0.0381944
+anchor_right = 0.971354
+anchor_bottom = 0.989198
+offset_left = 476.0
+offset_top = 265.0
+offset_right = -579.0
+offset_bottom = -352.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+theme = ExtResource("2_hxu56")
+text = "Start Tutorial"
+metadata/_edit_use_anchors_ = true
+
+[node name="play" type="Button" parent="."]
+anchors_preset = -1
+anchor_right = 1.03125
+anchor_bottom = 0.987654
+offset_left = 433.0
+offset_top = 347.0
+offset_right = -647.0
+offset_bottom = -270.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+theme = ExtResource("2_hxu56")
+text = "Play
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="quit" type="Button" parent="."]
+anchors_preset = -1
+anchor_right = 1.03125
+anchor_bottom = 0.987654
+offset_left = 434.0
+offset_top = 428.0
+offset_right = -646.0
+offset_bottom = -189.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+theme = ExtResource("2_hxu56")
+text = "Quit"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="start_tutorial" to="." method="_on_start_tutorial_pressed"]
+[connection signal="pressed" from="start_tutorial" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="play" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]

@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://bssrf73okwwu3"]
+
+[ext_resource type="Script" uid="uid://dshdt7i40xhiw" path="res://inventory/inv_ui_slot.gd" id="1_fcwim"]
+[ext_resource type="Texture2D" uid="uid://e7tdtabs1sn6" path="res://sprite-replacement/slot.png" id="2_jagxy"]
+[ext_resource type="FontFile" uid="uid://ckw80ivumr7uc" path="res://tutorial/minecraft_font.ttf" id="3_o2b88"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_r167s"]
+font = ExtResource("3_o2b88")
+font_color = Color(0, 0, 0, 1)
+outline_size = 4
+
+[node name="inv_UI_slot" type="Panel"]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(16, 16)
+offset_right = 16.0
+offset_bottom = 16.0
+script = ExtResource("1_fcwim")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_jagxy")
+centered = false
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+
+[node name="Panel" type="Panel" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="item_display" type="Sprite2D" parent="CenterContainer/Panel"]
+
+[node name="Label" type="Label" parent="CenterContainer/Panel"]
+custom_minimum_size = Vector2(19, 23)
+layout_mode = 0
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 20.0
+offset_bottom = 21.0
+scale = Vector2(0.5, 0.5)
+text = "99"
+label_settings = SubResource("LabelSettings_r167s")
+horizontal_alignment = 2

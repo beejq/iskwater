@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://qrnnvb0ucs20"]
+
+[node name="_Control_191222" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3

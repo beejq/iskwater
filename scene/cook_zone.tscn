@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3 uid="uid://bn15lcwp1e8hw"]
+
+[ext_resource type="Script" uid="uid://cuo6b5dlee6ac" path="res://script/cook_zone.gd" id="1_1bkam"]
+[ext_resource type="Texture2D" uid="uid://b3lv88f5ogin4" path="res://sprite-replacement/home.png" id="1_pxhld"]
+[ext_resource type="Texture2D" uid="uid://3x461e6qqnd0" path="res://art/Speach Bubble.png" id="2_iv3qi"]
+[ext_resource type="Resource" uid="uid://bjqcp4diid2x5" path="res://inventory/items/cookedpagpag.tres" id="2_qa184"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pxhld"]
+radius = 21.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iv3qi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pxhld"]
+size = Vector2(21, 3)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iv3qi"]
+size = Vector2(54.5, 37)
+
+[node name="cookZone" type="StaticBody2D"]
+script = ExtResource("1_1bkam")
+cookedpagpag = ExtResource("2_qa184")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(29, 10)
+shape = SubResource("CircleShape2D_pxhld")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_pxhld")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(27, 9)
+shape = SubResource("CircleShape2D_iv3qi")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(35.5, 4.5)
+shape = SubResource("RectangleShape2D_pxhld")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(-17, -1.5)
+shape = SubResource("RectangleShape2D_iv3qi")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(27, -9)
+scale = Vector2(0.9375, 0.9375)
+texture = ExtResource("2_iv3qi")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

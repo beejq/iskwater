@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://bt7kwlimpw631"]
+
+[ext_resource type="Script" uid="uid://bv7q6fi2ksi5d" path="res://script/hunger_bar.gd" id="1_eq838"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lkbth"]
+bg_color = Color(0.533333, 0.533333, 0.533333, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eq838"]
+bg_color = Color(0.568627, 0.333333, 0, 1)
+
+[node name="hunger_bar" type="ProgressBar"]
+offset_right = 223.0
+offset_bottom = 27.0
+theme_override_styles/background = SubResource("StyleBoxFlat_lkbth")
+theme_override_styles/fill = SubResource("StyleBoxFlat_eq838")
+value = 28.53
+show_percentage = false
+script = ExtResource("1_eq838")

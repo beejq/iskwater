@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://bnjtkdpt7ivpt"]
+
+[ext_resource type="Script" uid="uid://dqogn34el1ld4" path="res://script/arrow.gd" id="1_yspra"]
+[ext_resource type="Texture2D" uid="uid://cbic0vngwtmut" path="res://sprite-replacement/rock-throw.png" id="2_yspra"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rufgg"]
+radius = 2.0
+height = 4.0
+
+[node name="arrow" type="Area2D"]
+script = ExtResource("1_yspra")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 0.279253
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_yspra")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_rufgg")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(2.98023e-08, -2.98023e-08)
+scale = Vector2(0.2, 0.2)
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

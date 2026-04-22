@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="InvItem" load_steps=3 format=3 uid="uid://u6fyck7opn3p"]
+
+[ext_resource type="Script" uid="uid://bj8qr3cu3lj7p" path="res://inventory/inventory_item.gd" id="1_gmj77"]
+[ext_resource type="Texture2D" uid="uid://bkwklws7jwa33" path="res://sprite-replacement/sting.png" id="2_s07o2"]
+
+[resource]
+script = ExtResource("1_gmj77")
+name = "sting"
+texture = ExtResource("2_s07o2")
+cost = 20
+metadata/_custom_type_script = "uid://bj8qr3cu3lj7p"

@@ -1,0 +1,67 @@
+[gd_scene load_steps=7 format=3 uid="uid://4a6874kwpdre"]
+
+[ext_resource type="FontFile" uid="uid://ckw80ivumr7uc" path="res://tutorial/minecraft_font.ttf" id="1_qje0v"]
+[ext_resource type="Texture2D" uid="uid://kblxeg13sd7b" path="res://tutorial/Keys/A-Key.png" id="2_2bh7m"]
+[ext_resource type="Texture2D" uid="uid://c6kh8drjuf5k2" path="res://tutorial/Keys/S-Key.png" id="3_8jktl"]
+[ext_resource type="Texture2D" uid="uid://dothdj4csdh1u" path="res://tutorial/Keys/D-Key.png" id="4_3oojg"]
+[ext_resource type="Texture2D" uid="uid://csv2lfep6gkd7" path="res://tutorial/Keys/W-Key.png" id="5_7o07o"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ptf3a"]
+font = ExtResource("1_qje0v")
+font_color = Color(0, 0, 0, 1)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -555.0
+offset_bottom = -312.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+scale = Vector2(0.5, 0.5)
+text = "Press"
+label_settings = SubResource("LabelSettings_ptf3a")
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = -4.0
+offset_top = 43.0
+offset_right = 72.0
+offset_bottom = 66.0
+scale = Vector2(0.5, 0.5)
+text = "To Move"
+label_settings = SubResource("LabelSettings_ptf3a")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(-2, 33)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_2bh7m")
+region_enabled = true
+region_rect = Rect2(0, 0, 32.3738, 32)
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(16, 33)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_8jktl")
+region_enabled = true
+region_rect = Rect2(0, 0, 32.3738, 32)
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+position = Vector2(34, 33)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_3oojg")
+region_enabled = true
+region_rect = Rect2(0, 0, 32.3738, 32)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(15, 18)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_7o07o")
+region_enabled = true
+region_rect = Rect2(0, 0, 32.3738, 32)
